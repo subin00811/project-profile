@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+/* ================================
+   폰트
+================================ */
+@font-face{
+	font-family: 'SUIT';
+	src: url('../font/SUIT-woff2/SUIT-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+}
+@font-face{
+	font-family: 'SUIT';
+	src: url('../font/SUIT-woff2/SUIT-Medium.woff2') format('woff2');
+	font-weight: 500;
+	font-style: normal;
+}
+@font-face{
+	font-family: 'SUIT';
+	src: url('../font/SUIT-woff2/SUIT-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+}
+
+
+/* ================================
+   리셋
+================================ */
+*{margin: 0; padding: 0; box-sizing: border-box;}
+ol,ul{list-style: none;}
+a{outline: 0; text-decoration: none; color: #555;}
+img{border: 0;}
+html{font-size: 16px;}
+body{color: #333; font-family: 'Outfit', 'SUIT', sans-serif;}
+
+
+/* ================================
+   공통 : 로고 / 메뉴
+================================ */
+/* 로고 */
+h1{position: fixed; top: 34px; left: 50px; z-index: 10;}
+h1 img{width: 200px; height: auto;}
+h1 a{font-family: 'Outfit', sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -1px; color: #1B2A6B;}
+
+/* 메뉴 : 첫 페이지에서는 숨기고 두 번째 페이지부터 보임 */
+#menu{position: fixed; top: 40px; right: 100px; z-index: 13; display: flex; gap: 50px; opacity: 0; visibility: hidden; transition: opacity .4s, visibility .4s;}
+#menu.show{opacity: 1; visibility: visible;}
+#menu a{display: block; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500; color: #1B2A6B; opacity: .8; transition: all .5s ease-out;}
+#menu li:hover a{opacity: 1;}
+#menu li.on a{opacity: 1; border-bottom: 2px solid #1B2A6B;}
+
+
+/* ================================
+   공통 : 섹션 레이아웃
+================================ */
+section{width: 100%; height: 100vh; position: relative; overflow: hidden; background: linear-gradient(160deg,#D6EAFF 0%,#EAE6FF 45%,#FBEFF8 100%);}
+section:nth-child(1){background: #EAF4FF;}
+
+/* 2~5번 섹션 : 가운데 정렬 */
+#wrap .sec2,#wrap .sec3,#wrap .sec4,#wrap .sec5{display: flex; flex-direction: column; justify-content: center; padding: 0 105px 50px 110px;}
+
+/* 2~5번 섹션 : 배경 색 덩어리 */
+#wrap section .bg_glow{position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0;}
+#wrap section .bg_glow li{position: absolute; border-radius: 50%; filter: blur(110px);}
+#wrap section .bg_glow .g1{width: 900px; height: 700px; left: -250px; top: -250px; background: #9CCBFF; opacity: .9;}
+#wrap section .bg_glow .g2{width: 900px; height: 800px; right: -300px; top: -250px; background: #D2BFFF; opacity: .9;}
+#wrap section .bg_glow .g3{width: 1000px; height: 500px; left: 500px; bottom: -300px; background: #FFC2E2; opacity: .9;}
+#wrap section .bg_glow .g4{width: 700px; height: 450px; right: -100px; bottom: -250px; background: #FFDCC6; opacity: .9;}
+#wrap section .bg_glow .g5{width: 600px; height: 600px; left: -300px; bottom: -200px; background: #C6DAFF; opacity: .8;}
+
+/* 2~5번 섹션 : 내용이 색 덩어리 위로 오게 */
+#wrap .sec2 > *,#wrap .sec3 > *,#wrap .sec4 > *,#wrap .sec5 > *{position: relative; z-index: 1;}
+
+/* 2~5번 섹션 : 쌓이는 탭 */
+#wrap .tabs{display: flex; margin-left: 30px;}
+#wrap .tabs li{position: relative; width: 328px; height: 56px; margin-left: -15px; border-radius: 14px 14px 0 0; box-shadow: -4px 0 10px rgba(27,42,107,.12);}
+#wrap .tabs li:first-child{margin-left: 0; box-shadow: none;}
+#wrap .tabs .t_profile{background: #1B2A6B;}
+#wrap .tabs .t_pc{background: #F7B6C2;}
+#wrap .tabs .t_mobile{background: #FFE08A;}
+#wrap .tabs .t_rw{background: #9DBEFF;}
+#wrap .tabs h2{padding-top: 14px; text-align: center; font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 500; letter-spacing: 8px; color: #1B2A6B;}
+#wrap .tabs .t_profile h2{color: #fff;}
+
+
+/* ================================
+   SECTION 1 : 표지
+================================ */
+#wrap .sec1{position: relative; width: 100%; height: 100vh; overflow: hidden;}
+
+/* 위아래 반쪽 */
+#wrap .sec1 .half{position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(160deg,#D6EAFF 0%,#EAE6FF 45%,#FBEFF8 100%); transition: transform 1s cubic-bezier(.7,0,.3,1); z-index: 2;}
+#wrap .sec1 .half.top.gone{transform: translateY(-100%);}
+#wrap .sec1 .half.bottom.gone{transform: translateY(100%);}
+
+/* 사르르 빛 */
+#wrap .sec1 .glow{position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden;}
+#wrap .sec1 .glow li{position: absolute; border-radius: 50%; filter: blur(90px); opacity: .85; animation: drift 14s ease-in-out infinite;}
+#wrap .sec1 .glow .g1{width: 900px; height: 700px; left: -200px; top: -250px; background: #A9D4FF;}
+#wrap .sec1 .glow .g2{width: 800px; height: 700px; right: -200px; top: -150px; background: #D9C8FF; animation-delay: -4s;}
+#wrap .sec1 .glow .g3{width: 900px; height: 650px; left: 500px; bottom: -350px; background: #FFCFE8; animation-delay: -8s;}
+#wrap .sec1 .glow .g4{width: 500px; height: 450px; right: 150px; bottom: -100px; background: #FFE3D1; animation-delay: -11s;}
+
+/* 표지 글자 */
+#wrap .sec1 h2{position: absolute; left: 0; right: 0; top: 310px; text-align: center; font-size: 230px; font-weight: 700; letter-spacing: -10px; line-height: 1;}
+#wrap .sec1 .pill{position: absolute; left: 1325px; top: 315px; padding: 6px 26px; border: 3px solid #1B2A6B; border-radius: 40px; background: #5B8DEF; color: #fff; font-size: 34px; font-weight: 700; transform: rotate(8deg);}
+#wrap .sec1 .sub{position: absolute; top: 740px; font-size: 18px; font-weight: 600; letter-spacing: 3px;}
+#wrap .sec1 .sl{right: 980px;}
+#wrap .sec1 .sr{left: 980px;}
+
+/* 지퍼 */
+#wrap .sec1 .zipper{position: absolute; top: 0; left: 0; z-index: 3;}
+#wrap .sec1 .zipper path{fill: none; stroke: #1B2A6B; stroke-width: 10; stroke-dasharray: 4 6;}
+#wrap .sec1 .zipper .cl{stroke-width: 14; stroke-dasharray: 4 4;}
+#wrap .sec1 .pull{position: absolute; width: 80px; height: 48px; margin: -24px 0 0 -11px; z-index: 4;}
+#wrap .sec1 .pull svg{display: block;}
+#wrap .sec1 .hide{transition: opacity .4s;}
+#wrap .sec1 .hide.off{opacity: 0;}
+
+/* 안쪽 파일 폴더 : 공통 */
+#wrap .sec1 .inside{position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 1;}
+#wrap .sec1 .files > li{position: absolute; width: 1680px; height: 900px; transition: transform .45s cubic-bezier(.3,1.5,.5,1);}
+#wrap .sec1 .files > li .body{position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 0 26px 0 0; box-shadow: 0 -8px 24px rgba(27,42,107,.12);}
+#wrap .sec1 .files > li .sheet{position: absolute; left: 40px; right: 60px; top: -24px; height: 60px; border-radius: 6px; background: #fff; box-shadow: 0 -2px 6px rgba(27,42,107,.08);}
+#wrap .sec1 .files > li .sheet.s2{left: auto; right: 120px; width: 520px; top: -40px; background: #FFFDF6; transform: rotate(3deg);}
+#wrap .sec1 .files > li .tab{position: absolute; top: -62px; height: 66px; padding: 16px 44px 0; border-radius: 20px 20px 0 0; font-size: 22px; font-weight: 600;}
+#wrap .sec1 .files > li .tab small{margin-left: 12px; font-size: 13px; font-weight: 500; letter-spacing: 2px; opacity: .6;}
+#wrap .sec1 .files > li .photo{position: absolute; padding: 14px 14px 40px; background: #fff; box-shadow: 0 10px 24px rgba(27,42,107,.18);}
+#wrap .sec1 .files > li .photo span{display: block; padding: 16px; border-radius: 4px; color: #fff; font-weight: 700; letter-spacing: -1px;}
+#wrap .sec1 .files > li .photo small{position: absolute; left: 14px; bottom: 12px; font-size: 12px; letter-spacing: 2px; color: #1B2A6B;}
+
+/* 폴더 1 : BUGATTI */
+#wrap .sec1 .files .f1{top: 190px; left: 150px; z-index: 1; transform: rotate(-2deg);}
+#wrap .sec1 .files .f1 .body,#wrap .sec1 .files .f1 .tab{background-color: #9DBEFF;}
+#wrap .sec1 .files .f1 .tab{left: 1180px;}
+#wrap .sec1 .files .f1 .sheet{top: -34px; transform: rotate(1.5deg);}
+#wrap .sec1 .files .f1:hover{transform: translateY(-34px) rotate(-3deg);}
+
+/* 폴더 2 : Charlotte Mobile */
+#wrap .sec1 .files .f2{top: 330px; left: 90px; z-index: 2; transform: rotate(1.6deg);}
+#wrap .sec1 .files .f2 .body,#wrap .sec1 .files .f2 .tab{background-color: #FFE08A;}
+#wrap .sec1 .files .f2 .tab{left: 760px;}
+#wrap .sec1 .files .f2:hover{transform: translateY(-34px) rotate(2.6deg);}
+
+/* 폴더 3 : Charlotte Theater */
+#wrap .sec1 .files .f3{top: 470px; left: 160px; z-index: 3; transform: rotate(-1.1deg);}
+#wrap .sec1 .files .f3 .body,#wrap .sec1 .files .f3 .tab{background-color: #F7B6C2;}
+#wrap .sec1 .files .f3 .tab{left: 340px;}
+#wrap .sec1 .files .f3 .sheet{left: 70px; top: -30px; transform: rotate(-2deg);}
+#wrap .sec1 .files .f3 .photo{right: 240px; top: -150px; width: 300px; transform: rotate(7deg);}
+#wrap .sec1 .files .f3 .photo span{height: 170px; background: linear-gradient(150deg,#7A0C15,#C9A24B); font-size: 34px;}
+#wrap .sec1 .files .f3:hover{transform: translateY(-34px) rotate(-2deg);}
+
+/* 폴더 4 : Profile (맨 앞) */
+#wrap .sec1 .files .f4{top: 620px; left: 110px; z-index: 4; color: #F4F9FF; transform: rotate(.7deg);}
+#wrap .sec1 .files .f4 .body,#wrap .sec1 .files .f4 .tab{background-color: #1B2A6B;}
+#wrap .sec1 .files .f4 .tab{left: 0;}
+#wrap .sec1 .files .f4 h3{position: absolute; left: 80px; top: 70px; font-size: 120px; font-weight: 700; letter-spacing: -5px; line-height: .95;}
+#wrap .sec1 .files .f4 h3 span{color: #9DBEFF;}
+#wrap .sec1 .files .f4 dl{position: absolute; right: 90px; top: 90px; width: 420px;}
+#wrap .sec1 .files .f4 dt{margin-bottom: 16px; font-size: 14px; letter-spacing: 3px; opacity: .6;}
+#wrap .sec1 .files .f4 dd{padding: 12px 0; border-bottom: 1px solid rgba(244,249,255,.25); font-size: 20px;}
+
+/* 지퍼가 다 열리면 폴더가 차례로 올라옴 */
+#wrap .sec1 .inside.show .files > li{animation: rise .7s cubic-bezier(.3,1.4,.5,1) backwards;}
+#wrap .sec1 .inside.show .files .f2{animation-delay: .1s;}
+#wrap .sec1 .inside.show .files .f3{animation-delay: .2s;}
+#wrap .sec1 .inside.show .files .f4{animation-delay: .3s;}
+
+
+/* ================================
+   SECTION 2 : 프로필
+================================ */
+/* 카드 */
+#wrap .sec2 .pf_wrap{display: flex; padding: 40px 60px 50px 50px; border: 1.5px solid rgba(255,255,255,.8); border-radius: 34px; background: rgba(255,255,255,.55); box-shadow: 0 30px 60px rgba(27,42,107,.08);}
+
+/* 사진 */
+#wrap .sec2 .pf_photo{width: 380px; height: 510px; flex: none; background: #D9D9D9; overflow: hidden;}
+#wrap .sec2 .pf_photo img{display: block; width: 100%; height: 100%; object-fit: cover;}
+
+/* 오른쪽 내용 */
+#wrap .sec2 .pf_con{flex: 1; margin-left: 46px;}
+
+/* 소개 */
+#wrap .sec2 .pf_txt{padding-bottom: 50px; border-bottom: 2px solid #1B2A6B;}
+#wrap .sec2 .pf_txt .label{font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 2px; color: #5B8DEF;}
+#wrap .sec2 .pf_txt h3{margin-top: 18px; font-size: 36px; font-weight: 400; line-height: 1.5; letter-spacing: -.5px; color: #1B2A6B;}
+#wrap .sec2 .pf_txt h3 strong{font-weight: 700;}
+#wrap .sec2 .pf_txt .en{margin-top: 6px; font-family: 'Outfit', sans-serif; font-size: 16px; color: #1B2A6B;}
+
+/* 정보 / 스킬 박스 */
+#wrap .sec2 .pf_box{display: flex; gap: 33px; margin-top: 48px;}
+#wrap .sec2 .pf_box > li{height: 232px; padding: 28px 26px; border-radius: 16px; background: #fff;}
+#wrap .sec2 .pf_box .info{width: 420px; flex: none;}
+#wrap .sec2 .pf_box .skills{flex: 1;}
+#wrap .sec2 .pf_box dt{margin-bottom: 18px; font-family: 'Outfit', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #5B8DEF;}
+
+/* 정보 */
+#wrap .sec2 .info dd{display: flex; justify-content: space-between; align-items: center; padding: 14px 0; font-family: 'Outfit', sans-serif; font-size: 17px; color: #1B2A6B;}
+#wrap .sec2 .info dd img{width: 20px; height: 20px;}
+
+/* 스킬 */
+#wrap .sec2 .skills dd ul{display: flex; flex-wrap: wrap; gap: 26px 40px;}
+#wrap .sec2 .skills dd li img{display: block; width: 58px; height: 58px;}
+
+/* 링크 버튼 : 호버하면 Visit Site처럼 눌림 */
+#wrap .sec2 .pf_link{display: flex; gap: 52px; margin-top: 44px;}
+#wrap .sec2 .pf_link a{display: block; padding: 12px 22px; border: 2px solid #1B2A6B; border-radius: 30px; box-shadow: 3px 4px 0 #1B2A6B; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 1.5px; color: #1B2A6B; transition: all .2s;}
+#wrap .sec2 .pf_link a:hover{transform: translate(3px,4px); box-shadow: 0 0 0 #1B2A6B;}
+#wrap .sec2 .pf_link a span{margin-left: 14px; font-family: 'SUIT', sans-serif; font-size: 13px; letter-spacing: 0;}
+#wrap .sec2 .pf_link .resume a{background: #FFD6EC;}
+#wrap .sec2 .pf_link .story a{background: #FFE7C7;}
+#wrap .sec2 .pf_link .git a{background: #B9D3FF;}
+
+
+/* ================================
+   SECTION 3~5 : 프로젝트 공통
+================================ */
+/* 카드 */
+#wrap .pj_wrap{display: flex; align-items: center; padding: 68px 123px 68px 72px; border: 1.5px solid rgba(255,255,255,.8); border-radius: 34px; background: rgba(255,255,255,.55); box-shadow: 0 30px 60px rgba(27,42,107,.08);}
+
+/* 이미지 자리 */
+#wrap .pj_img{width: 462px; height: 547px; flex: none; overflow: hidden;}
+#wrap .pj_img img{display: block; width: 100%; height: 100%; object-fit: contain;}
+#wrap .pj_img video{display: block; width: 100%; height: 100%; object-fit: cover;}
+
+/* 오른쪽 내용 */
+#wrap .pj_con{flex: 1; margin-left: 79px;}
+
+/* 제목 / 소개 */
+#wrap .pj_txt{position: relative;}
+#wrap .pj_txt .label{font-size: 26px; font-weight: 500; color: #1B2A6B;}
+#wrap .pj_txt h3{margin-top: 4px; font-family: 'Outfit', sans-serif; font-size: 42px; font-weight: 700; letter-spacing: -.5px; color: #1B2A6B;}
+#wrap .pj_txt h3 span{margin-left: 10px; font-family: 'SUIT', sans-serif; font-size: 24px; font-weight: 500; letter-spacing: 0;}
+#wrap .pj_txt .desc{margin-top: 22px; font-size: 16px; color: #1B2A6B;}
+#wrap .pj_txt .desc strong{font-weight: 700;}
+
+/* Visit Site 버튼 */
+#wrap .pj_txt .visit{position: absolute; right: 0; top: 40px; padding: 10px 28px; border: 2px solid #1B2A6B; border-radius: 30px; box-shadow: 3px 4px 0 #1B2A6B; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 500; color: #1B2A6B; transition: all .2s;}
+#wrap .pj_txt .visit:hover{transform: translate(3px,4px); box-shadow: 0 0 0 #1B2A6B;}
+
+/* 기획 / 디자인 / 퍼블리싱 박스 */
+#wrap .pj_step{display: flex; gap: 14px; margin-top: 30px;}
+#wrap .pj_step li{flex: 1; height: 205px; padding: 26px 30px; border-radius: 16px; background: #fff;}
+#wrap .pj_step dt{padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #DCDCE6; font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 600; color: #1B2A6B;}
+#wrap .pj_step dt span{margin-left: 4px; font-family: 'SUIT', sans-serif; font-size: 13px; font-weight: 400; color: #5B8DEF;}
+#wrap .pj_step dd{position: relative; padding-left: 16px; font-size: 15px; line-height: 2.2; color: #1B2A6B;}
+#wrap .pj_step dd::before{content: ''; position: absolute; left: 2px; top: 15px; width: 4px; height: 4px; border-radius: 50%; background: #1B2A6B;}
+#wrap .pj_point{display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 16px 26px; border-radius: 16px; background: rgba(255,255,255,.6);}
+#wrap .pj_point dt{flex: none; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 2px; color: #5B8DEF;}
+#wrap .pj_point dd{font-size: 15px; color: #1B2A6B;}
+#wrap .pj_point dd strong{font-weight: 700;}
+
+/* 폰트 / 컬러 / 기간 / 인원 */
+#wrap .pj_info{display: flex; margin-top: 30px; padding-top: 20px; border-top: 2px solid #1B2A6B;}
+#wrap .pj_info li:nth-child(1){width: 307px;}
+#wrap .pj_info li:nth-child(2){width: 251px;}
+#wrap .pj_info li:nth-child(3){width: 171px;}
+#wrap .pj_info dt{margin-bottom: 14px; font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 1px; color: #5B8DEF;}
+#wrap .pj_info dd{font-family: 'Outfit', sans-serif; font-size: 18px; color: #1B2A6B;}
+#wrap .pj_info .color{display: flex; gap: 20px;}
+#wrap .pj_info .color span{display: block; width: 30px; height: 30px; border-radius: 50%;}
+#wrap .pj_info .color .c1{background: #CF1218;}
+#wrap .pj_info .color .c2{background: #7A0C15;}
+#wrap .pj_info .color .c3{background: #C9A24B;}
+
+
+/* ================================
+   SECTION 3 : PC 프로젝트
+================================ */
+#wrap .sec3 .pj_txt .visit{background: #F7B6C2;}
+
+
+/* ================================
+   SECTION 4 : MOBILE 프로젝트
+================================ */
+#wrap .sec4 .pj_txt .visit{background: #FFE08A;}
+
+
+/* ================================
+   SECTION 5 : RESPONSIVE 프로젝트
+================================ */
+#wrap .sec5 .pj_txt .visit{background: #9DBEFF;}
+
+/* 컬러 (부가티 색) */
+#wrap .sec5 .pj_info .color .c1{background: #1B4DA0;}
+#wrap .sec5 .pj_info .color .c2{background: #DB1C30;}
+#wrap .sec5 .pj_info .color .c3{background: #0B0B0C;}
+
+/* 폰트 이름이 두 줄이라 줄 간격 */
+#wrap .sec5 .pj_info dd{line-height: 1.5;}
+
+/* 지퍼가 열리면 폴더가 아래에서 올라옴 */
+@keyframes rise{
+	from{margin-top: 60px; opacity: 0;}
+	to{margin-top: 0; opacity: 1;}
+}
